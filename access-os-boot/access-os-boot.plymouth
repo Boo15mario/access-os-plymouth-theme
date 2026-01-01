@@ -35,12 +35,14 @@ UseEndAnimation=false
 UseFirmwareBackground=false
 UseProgressBar=true
 ProgressBarShowPercentComplete=true
+ProgressBarHeight=48
 
 [reboot]
 UseEndAnimation=false
 UseFirmwareBackground=false
 UseProgressBar=true
 ProgressBarShowPercentComplete=true
+ProgressBarHeight=48
 
 [updates]
 SuppressMessages=true
@@ -81,10 +83,12 @@ UseFirmwareBackground=false
 [shutdown]
 UseEndAnimation=false
 UseFirmwareBackground=false
+ProgressBarHeight=48
 
 [reboot]
 UseEndAnimation=false
 UseFirmwareBackground=false
+ProgressBarHeight=48
 
 [updates]
 SuppressMessages=true
