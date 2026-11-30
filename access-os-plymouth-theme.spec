@@ -1,6 +1,6 @@
 Name:           access-os-plymouth-theme
 Version:        1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Access OS Plymouth boot theme (black, red ring spinner)
 
 License:        GPL-3.0-or-later
@@ -52,5 +52,9 @@ fi
 %{_datadir}/plymouth/themes/access-os-boot/
 
 %changelog
+* Mon Nov 30 2026 Alek Balaberda <bala.alek@gmail.com> - 1.0-2
+- Shutdown layout: logo raised so the progress bar sits below it
+  (watermark vertical alignment .33), verified in a VM test.
+
 * Mon Nov 30 2026 Alek Balaberda <bala.alek@gmail.com> - 1.0-1
 - Initial RPM packaging of the access-os-boot Plymouth theme.
