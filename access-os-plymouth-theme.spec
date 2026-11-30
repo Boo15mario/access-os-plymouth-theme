@@ -8,6 +8,7 @@ URL:            https://github.com/Boo15mario/access-os-plymouth-theme
 Source0:        %{name}-%{version}.tar.gz
 
 BuildArch:      noarch
+BuildRequires:  librsvg2-tools
 Requires:       plymouth-plugin-two-step
 Requires:       plymouth-theme-spinner
 
@@ -23,7 +24,9 @@ precedence - the same merge install.sh performs.
 %autosetup -n %{name}-%{version}
 
 %build
-# Nothing to build - static assets.
+# Rasterize the Access OS logo as the two-step watermark: on shutdown
+# and reboot the logo shows centered with the progress bar below it.
+rsvg-convert -w 512 -h 512 -o watermark.png access-os-boot/assets/access-os-logo.svg
 
 %install
 install -Dm0644 access-os-boot/access-os-boot.plymouth \
@@ -31,6 +34,8 @@ install -Dm0644 access-os-boot/access-os-boot.plymouth \
 mkdir -p %{buildroot}%{_datadir}/plymouth/themes/access-os-boot/assets
 cp -a access-os-boot/assets/*.png \
     %{buildroot}%{_datadir}/plymouth/themes/access-os-boot/assets/
+install -Dm0644 watermark.png \
+    %{buildroot}%{_datadir}/plymouth/themes/access-os-boot/assets/watermark.png
 
 %post
 # Fill in any missing neutral assets from the stock spinner theme
@@ -39,7 +44,6 @@ cp -a access-os-boot/assets/*.png \
 if [ -d %{_datadir}/plymouth/themes/spinner ]; then
     cp -rn %{_datadir}/plymouth/themes/spinner/. \
         %{_datadir}/plymouth/themes/access-os-boot/assets/ 2>/dev/null || :
-    rm -f %{_datadir}/plymouth/themes/access-os-boot/assets/watermark.png
 fi
 
 %files

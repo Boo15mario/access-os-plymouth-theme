@@ -17,13 +17,17 @@ fi
 
 sudo mkdir -p "${assets_dst}"
 
-# Copy neutral spinner assets, then swap the watermark to the firmware logo if available.
-sudo cp -a "${spinner_src}/." "${assets_dst}/"
-sudo rm -f "${assets_dst}/watermark.png"
+# Copy neutral spinner assets (no-clobber: the theme's own frames and
+# its watermark - the Access OS logo - take precedence).
+sudo cp -rn "${spinner_src}/." "${assets_dst}/"
+# Rasterize the logo watermark if it is missing and rsvg-convert exists.
+if [[ ! -f "${assets_dst}/watermark.png" && -f "${src_dir}/assets/access-os-logo.svg" ]] && command -v rsvg-convert >/dev/null 2>&1; then
+  sudo rsvg-convert -w 512 -h 512 -o "${assets_dst}/watermark.png" "${src_dir}/assets/access-os-logo.svg"
+fi
 # Override spinner frames with our custom circle animation.
 sudo cp -a "${src_dir}/assets/." "${assets_dst}/"
 
 sudo install -m 644 "${src_dir}/${theme_name}.plymouth" "${dst_dir}/${theme_name}.plymouth"
 sudo plymouth-set-default-theme -R "${theme_name}"
 
-echo "Installed ${theme_name} to ${dst_dir} with firmware logo watermark and set as default."
+echo "Installed ${theme_name} to ${dst_dir} with the Access OS logo watermark and set as default."
