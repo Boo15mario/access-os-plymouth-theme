@@ -1,6 +1,6 @@
 Name:           access-os-plymouth-theme
 Version:        1.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Access OS Plymouth boot theme (black, red ring spinner)
 
 License:        GPL-3.0-or-later
@@ -52,6 +52,11 @@ fi
 %{_datadir}/plymouth/themes/access-os-boot/
 
 %changelog
+* Mon Nov 30 2026 Alek Balaberda <bala.alek@gmail.com> - 1.0-3
+- Progress bar moved to the bottom of the screen and the fat
+  shutdown/reboot bar (48px) dropped back to the standard 30px
+  bar, matching the boot screen's bar style.
+
 * Mon Nov 30 2026 Alek Balaberda <bala.alek@gmail.com> - 1.0-2
 - Shutdown layout: logo raised so the progress bar sits below it
   (watermark vertical alignment .33), verified in a VM test.
