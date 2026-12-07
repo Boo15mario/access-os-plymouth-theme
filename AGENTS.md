@@ -3,6 +3,7 @@
 ## Project Structure & Module Organization
 - Root: `install.sh` installs the Plymouth theme to `/usr/share/plymouth/themes/access-os-boot` and rebuilds the initramfs.
 - Theme: `access-os-boot/` holds `access-os-boot.plymouth` (two-step config), custom spinner assets in `access-os-boot/assets/` (animation-*/throbber-* ring frames), and any supporting files.
+- Packaging: `access-os-plymouth-theme.spec` (RPM spec, currently 1.0-4) and `.copr/Makefile` build the SRPM published to the COPR repo `boo15mario/access-os`; the package ships in the Access OS image as its default Plymouth theme.
 - System install path (after running install): `/usr/share/plymouth/themes/access-os-boot/` mirrors the theme directory; avoid editing live files directly—edit the repo and reinstall.
 
 ## Build, Test, and Development Commands

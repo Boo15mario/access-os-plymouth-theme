@@ -1,7 +1,7 @@
 Name:           access-os-plymouth-theme
 Version:        1.0
-Release:        3%{?dist}
-Summary:        Access OS Plymouth boot theme (black, red ring spinner)
+Release:        4%{?dist}
+Summary:        Access OS Plymouth boot theme (black background, Access OS ring and logo)
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/Boo15mario/access-os-plymouth-theme
@@ -13,9 +13,10 @@ Requires:       plymouth-plugin-two-step
 Requires:       plymouth-theme-spinner
 
 %description
-The Access OS boot theme for Plymouth: black background, a centered
-red ring spinner, and a white progress bar, applied for boot, shutdown,
-and reboot. It uses the two-step module; its image directory is filled
+The Access OS boot theme for Plymouth: black background, the Access OS
+ring and logo, and the standard 30px progress bar (red track, white
+fill) at the bottom of the screen with the percent-complete text under
+it, applied for boot, shutdown, and reboot. It uses the two-step module; its image directory is filled
 out with the stock spinner theme's neutral assets (dialog, entry, and
 lock images) at install time, with the Access OS frames taking
 precedence - the same merge install.sh performs.
@@ -52,6 +53,15 @@ fi
 %{_datadir}/plymouth/themes/access-os-boot/
 
 %changelog
+* Sun Dec 06 2026 Alek Balaberda <bala.alek@gmail.com> - 1.0-4
+- Fix the theme metadata: correct the .plymouth Description to
+  describe the final layout (Access OS ring and logo, standard 30px
+  progress bar at the bottom of the screen) and remove the
+  duplicated mode sections, keeping the set with the shutdown and
+  reboot progress bar and percent-complete text enabled.
+- Refresh the spec Summary and %description wording to match the
+  final layout.
+
 * Mon Nov 30 2026 Alek Balaberda <bala.alek@gmail.com> - 1.0-3
 - Progress bar moved to the bottom of the screen and the fat
   shutdown/reboot bar (48px) dropped back to the standard 30px

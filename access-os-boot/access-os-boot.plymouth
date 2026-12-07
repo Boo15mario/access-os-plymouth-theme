@@ -1,6 +1,6 @@
 [Plymouth Theme]
 Name=Access OS Spinner Ring
-Description=Black background with a red ring spinner and white progress bar
+Description=Black background with the Access OS ring and logo and the standard 30px progress bar (red track, white fill) at the bottom of the screen, with percent-complete text under the bar on shutdown and reboot
 ModuleName=two-step
 
 [two-step]
@@ -42,50 +42,6 @@ UseEndAnimation=false
 UseFirmwareBackground=false
 UseProgressBar=true
 ProgressBarShowPercentComplete=true
-
-[updates]
-SuppressMessages=true
-ProgressBarShowPercentComplete=true
-UseProgressBar=true
-Title=Installing Updates...
-SubTitle=Do not turn off your computer
-UseFirmwareBackground=false
-
-[system-upgrade]
-SuppressMessages=true
-ProgressBarShowPercentComplete=true
-UseProgressBar=true
-Title=Upgrading System...
-SubTitle=Do not turn off your computer
-UseFirmwareBackground=false
-
-[firmware-upgrade]
-SuppressMessages=true
-ProgressBarShowPercentComplete=true
-UseProgressBar=true
-Title=Upgrading Firmware...
-SubTitle=Do not turn off your computer
-UseFirmwareBackground=false
-
-[system-reset]
-SuppressMessages=true
-ProgressBarShowPercentComplete=true
-UseProgressBar=true
-Title=Resetting System...
-SubTitle=Do not turn off your computer
-UseFirmwareBackground=false
-
-[boot-up]
-UseEndAnimation=false
-UseFirmwareBackground=false
-
-[shutdown]
-UseEndAnimation=false
-UseFirmwareBackground=false
-
-[reboot]
-UseEndAnimation=false
-UseFirmwareBackground=false
 
 [updates]
 SuppressMessages=true
